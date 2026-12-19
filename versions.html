@@ -12,28 +12,21 @@
      radial-gradient(1100px 500px at 50% -8%,rgba(120,170,255,.22),transparent 60%),
      radial-gradient(700px 420px at 8% 30%,rgba(255,220,160,.08),transparent 70%),
      radial-gradient(700px 420px at 92% 62%,rgba(150,120,255,.12),transparent 70%),
-     var(--bg);
-     color:var(--ink);font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;}
-  body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:
-     radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.75) 50%,transparent 51%),
-     radial-gradient(1px 1px at 28% 62%,rgba(255,255,255,.55) 50%,transparent 51%),
-     radial-gradient(1.5px 1.5px at 74% 26%,rgba(255,255,255,.7) 50%,transparent 51%),
-     radial-gradient(1px 1px at 86% 72%,rgba(255,255,255,.5) 50%,transparent 51%),
-     radial-gradient(1px 1px at 46% 88%,rgba(255,255,255,.45) 50%,transparent 51%),
-     radial-gradient(1px 1px at 61% 48%,rgba(255,255,255,.5) 50%,transparent 51%);
-     background-size:520px 520px,600px 600px,700px 700px,560px 560px,640px 640px,720px 720px;}
-  header{position:relative;text-align:center;padding:58px 20px 22px}
+     var(--bg);color:var(--ink);font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;}
+  header{position:relative;text-align:center;padding:58px 20px 12px}
   .kicker{font:500 12px/1 "Noto Serif SC",Georgia,serif;letter-spacing:.5em;color:var(--cyan);opacity:.85;margin-bottom:16px}
   h1{margin:0;font-weight:500;font-size:clamp(28px,4.4vw,44px);letter-spacing:.08em;color:#fff;text-shadow:0 0 28px rgba(160,210,255,.45)}
   header p{margin:14px auto 0;max-width:720px;color:var(--dim);font-size:14px;line-height:1.8;letter-spacing:.04em}
-  main{position:relative;max-width:1060px;margin:0 auto;padding:12px 22px 64px}
+  main{position:relative;max-width:1060px;margin:0 auto;padding:8px 22px 64px}
   .list{display:flex;flex-direction:column;gap:16px}
+  .section{display:flex;align-items:center;gap:14px;margin:26px 0 4px}
+  .section:first-child{margin-top:8px}
+  .sec-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(160,200,255,.32),transparent)}
+  .sec-title{margin:0;font-weight:500;font-size:15px;letter-spacing:.22em;color:var(--cyan);white-space:nowrap}
   .row{display:flex;align-items:stretch;gap:20px;background:linear-gradient(180deg,rgba(20,34,62,.94),rgba(11,20,38,.96));
-     border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.32);transition:border-color .2s ease,transform .2s ease}
-  .row:hover{border-color:rgba(180,225,255,.5);transform:translateY(-2px)}
+     border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.32)}
   .thumb{position:relative;flex:0 0 300px;aspect-ratio:16/9;background:#050a16;display:block;overflow:hidden}
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
-  .row:hover .thumb img{transform:scale(1.035)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .num{position:absolute;left:10px;top:10px;width:32px;height:32px;border-radius:50%;background:rgba(6,14,28,.8);border:1px solid rgba(180,220,255,.35);
      display:flex;align-items:center;justify-content:center;font:600 13px/1 Georgia,serif;color:var(--gold)}
   .info{flex:1;padding:16px 22px 16px 0;display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -52,10 +45,11 @@
   .url:hover{text-decoration:underline}
   footer{position:relative;text-align:center;color:rgba(160,185,220,.55);font-size:12px;letter-spacing:.18em;padding:0 20px 40px}
   @media(max-width:760px){
-    header{padding:42px 16px 16px}main{padding:8px 14px 46px}
+    header{padding:42px 16px 12px}main{padding:8px 14px 46px}
     .row{flex-direction:column;gap:0}
     .thumb{flex:none;width:100%}
     .info{padding:14px 16px 16px}
+    .section{margin:20px 0 2px}
   }
 </style>
 </head>
@@ -63,10 +57,11 @@
 <header>
   <div class="kicker">SNOWLETTER · 寄一场雪</div>
   <h1>版本汇总</h1>
-  <p>以下 12 个版本逐一单独列出，按「原版 → 英雄单人向 → CP 向 → 最初最终版」排序。点击缩略图、标题或「打开页面」均可进入对应页面；所有旧版本均原样保留。</p>
+  <p>全部 12 个版本重新按「一 · 原版 → 二 · 英雄单人向 → 三 · CP 向 → 四 · 最初最终版」分组排列，每个版本单独一行。点击缩略图、标题或「打开页面」均可进入对应页面。</p>
 </header>
 <main>
   <div class="list">
+    <div class="section"><span class="sec-line"></span><h2 class="sec-title">一 · 原版</h2><span class="sec-line"></span></div>
     <article class="row">
       <a class="thumb" href="snowletter-original.html"><img src="thumbs/01.jpg" alt="原版 · 茶茶天天开心" loading="lazy"><span class="num">01</span></a>
       <div class="info">
@@ -76,6 +71,7 @@
         <div class="links"><a class="btn" href="snowletter-original.html">打开页面 →</a><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/snowletter-original.html">https://sakurazzzzzz149.github.io/snowletter/snowletter-original.html</a></div>
       </div>
     </article>
+    <div class="section"><span class="sec-line"></span><h2 class="sec-title">二 · 英雄单人向</h2><span class="sec-line"></span></div>
     <article class="row">
       <a class="thumb" href="index.html"><img src="thumbs/02.jpg" alt="西施 × 茶茶" loading="lazy"><span class="num">02</span></a>
       <div class="info">
@@ -122,7 +118,7 @@
       </div>
     </article>
     <article class="row">
-      <a class="thumb" href="yunzhongjun-yao.html"><img src="thumbs/09.jpg" alt="云中君 × 瑶 CP" loading="lazy"><span class="num">07</span></a>
+      <a class="thumb" href="yunzhongjun-yao.html"><img src="thumbs/09.jpg" alt="瑶 × 茶茶" loading="lazy"><span class="num">07</span></a>
       <div class="info">
         <div class="meta"><span class="tag ">单人向</span><span class="file">yunzhongjun-yao.html</span></div>
         <h2><a href="yunzhongjun-yao.html">瑶 × 茶茶</a></h2>
@@ -130,6 +126,7 @@
         <div class="links"><a class="btn" href="yunzhongjun-yao.html">打开页面 →</a><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/yunzhongjun-yao.html">https://sakurazzzzzz149.github.io/snowletter/yunzhongjun-yao.html</a></div>
       </div>
     </article>
+    <div class="section"><span class="sec-line"></span><h2 class="sec-title">三 · CP 向</h2><span class="sec-line"></span></div>
     <article class="row">
       <a class="thumb" href="xishiyao.html"><img src="thumbs/08.jpg" alt="西施 × 曜 CP" loading="lazy"><span class="num">08</span></a>
       <div class="info">
@@ -149,7 +146,7 @@
       </div>
     </article>
     <article class="row">
-      <a class="thumb" href="yao2.html"><img src="thumbs/07.jpg" alt="瑶 × 茶茶" loading="lazy"><span class="num">10</span></a>
+      <a class="thumb" href="yao2.html"><img src="thumbs/07.jpg" alt="云中君 × 瑶（情侣像素挂饰）" loading="lazy"><span class="num">10</span></a>
       <div class="info">
         <div class="meta"><span class="tag ">CP向</span><span class="file">yao2.html</span></div>
         <h2><a href="yao2.html">云中君 × 瑶（情侣像素挂饰）</a></h2>
@@ -157,6 +154,7 @@
         <div class="links"><a class="btn" href="yao2.html">打开页面 →</a><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/yao2.html">https://sakurazzzzzz149.github.io/snowletter/yao2.html</a></div>
       </div>
     </article>
+    <div class="section"><span class="sec-line"></span><h2 class="sec-title">四 · 最初最终版</h2><span class="sec-line"></span></div>
     <article class="row">
       <a class="thumb" href="xishi-rich.html"><img src="thumbs/11.jpg" alt="西施 × 茶茶 · 最初最终版" loading="lazy"><span class="num">11</span></a>
       <div class="info">
