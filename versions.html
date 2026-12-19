@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowletter · 版本汇总</title>
+<style>
+  :root{--bg:#070d1b;--card:#0f1a30;--line:rgba(160,200,255,.18);--ink:#eef4ff;--dim:#a9bad6;--gold:#f6d28a;--cyan:#9fe7ff}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{min-height:100vh;background:
+     radial-gradient(1100px 500px at 50% -8%,rgba(120,170,255,.22),transparent 60%),
+     radial-gradient(700px 420px at 8% 30%,rgba(255,220,160,.08),transparent 70%),
+     radial-gradient(700px 420px at 92% 62%,rgba(150,120,255,.12),transparent 70%),
+     var(--bg);
+     color:var(--ink);font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:
+     radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.75) 50%,transparent 51%),
+     radial-gradient(1px 1px at 28% 62%,rgba(255,255,255,.55) 50%,transparent 51%),
+     radial-gradient(1.5px 1.5px at 74% 26%,rgba(255,255,255,.7) 50%,transparent 51%),
+     radial-gradient(1px 1px at 86% 72%,rgba(255,255,255,.5) 50%,transparent 51%),
+     radial-gradient(1px 1px at 46% 88%,rgba(255,255,255,.45) 50%,transparent 51%),
+     radial-gradient(1px 1px at 61% 48%,rgba(255,255,255,.5) 50%,transparent 51%);
+     background-size:520px 520px,600px 600px,700px 700px,560px 560px,640px 640px,720px 720px;}
+  header{position:relative;text-align:center;padding:64px 20px 28px}
+  .kicker{font:500 12px/1 "Noto Serif SC",Georgia,serif;letter-spacing:.5em;color:var(--cyan);opacity:.85;margin-bottom:16px}
+  h1{margin:0;font-weight:500;font-size:clamp(28px,4.4vw,46px);letter-spacing:.08em;color:#fff;text-shadow:0 0 28px rgba(160,210,255,.45)}
+  header p{margin:14px auto 0;max-width:660px;color:var(--dim);font-size:14px;line-height:1.8;letter-spacing:.04em}
+  main{position:relative;max-width:1240px;margin:0 auto;padding:18px 22px 72px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:linear-gradient(180deg,rgba(20,34,62,.94),rgba(11,20,38,.96));
+     border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.38);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+  .card:hover{transform:translateY(-4px);border-color:rgba(180,225,255,.5);box-shadow:0 22px 54px rgba(20,60,120,.45)}
+  .thumb{position:relative;aspect-ratio:16/9;background:#050a16;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+  .card:hover .thumb img{transform:scale(1.035)}
+  .num{position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;background:rgba(6,14,28,.78);border:1px solid rgba(180,220,255,.35);
+     display:flex;align-items:center;justify-content:center;font:600 12px/1 Georgia,serif;color:var(--gold);letter-spacing:.02em}
+  .tag{position:absolute;right:10px;top:10px;padding:4px 9px;border-radius:999px;background:rgba(6,14,28,.72);border:1px solid rgba(180,220,255,.28);
+     font-size:11px;letter-spacing:.08em;color:var(--cyan)}
+  .card:nth-child(11) .tag,.card:nth-child(12) .tag{color:var(--gold);border-color:rgba(246,210,138,.4)}
+  .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
+  .body h2{margin:0;font-weight:500;font-size:17px;line-height:1.35;letter-spacing:.02em;color:#f6f9ff}
+  .body p{margin:0;font-size:13px;line-height:1.7;color:var(--dim);flex:1}
+  .file{font:11px/1.4 Consolas,Menlo,monospace;color:rgba(160,190,225,.55);letter-spacing:.02em}
+  footer{position:relative;text-align:center;color:rgba(160,185,220,.55);font-size:12px;letter-spacing:.18em;padding:0 20px 40px}
+  @media(max-width:640px){header{padding:44px 16px 20px}main{padding:10px 14px 48px;gap:16px}.grid{gap:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">SNOWLETTER · 寄一场雪</div>
+  <h1>版本汇总</h1>
+  <p>全部 12 个版本按「原版 → 英雄单人向 → CP 向 → 最初最终版」顺序排列。点击任意卡片即可打开对应页面，所有旧版本均原样保留。</p>
+</header>
+<main>
+  <div class="grid">
+    <a class="card" href="snowletter-original.html">
+      <div class="thumb"><img src="thumbs/01.jpg" alt="原版 · 茶茶天天开心" loading="lazy"><span class="num">01</span><span class="tag">原版</span></div>
+      <div class="body"><h2>原版 · 茶茶天天开心</h2><p>极简原版树：彩灯丝带、礼物、雪花与星空，无英雄挂饰</p><span class="file">snowletter-original.html</span></div>
+    </a>
+    <a class="card" href="snowletter.html">
+      <div class="thumb"><img src="thumbs/02.jpg" alt="西施 × 茶茶" loading="lazy"><span class="num">02</span><span class="tag">单人向</span></div>
+      <div class="body"><h2>西施 × 茶茶</h2><p>精简原版树 + 7 枚西施皮肤像素头像挂饰（蓝丝带）</p><span class="file">snowletter.html</span></div>
+    </a>
+    <a class="card" href="machao.html">
+      <div class="thumb"><img src="thumbs/03.jpg" alt="马超 × 茶茶" loading="lazy"><span class="num">03</span><span class="tag">单人向</span></div>
+      <div class="body"><h2>马超 × 茶茶</h2><p>精简原版树 + 7 枚马超皮肤像素头像挂饰（蓝丝带）</p><span class="file">machao.html</span></div>
+    </a>
+    <a class="card" href="xiaoqiao.html">
+      <div class="thumb"><img src="thumbs/04.jpg" alt="小乔 × 茶茶" loading="lazy"><span class="num">04</span><span class="tag">单人向</span></div>
+      <div class="body"><h2>小乔 × 茶茶</h2><p>精简原版树 + 12 枚小乔皮肤像素头像挂饰（蓝丝带）</p><span class="file">xiaoqiao.html</span></div>
+    </a>
+    <a class="card" href="anqila.html">
+      <div class="thumb"><img src="thumbs/05.jpg" alt="安琪拉 × 茶茶" loading="lazy"><span class="num">05</span><span class="tag">单人向</span></div>
+      <div class="body"><h2>安琪拉 × 茶茶</h2><p>精简原版树 + 11 枚安琪拉皮肤像素头像挂饰（蓝丝带）</p><span class="file">anqila.html</span></div>
+    </a>
+    <a class="card" href="yao.html">
+      <div class="thumb"><img src="thumbs/06.jpg" alt="曜 · 闪闪发光的队长 你好" loading="lazy"><span class="num">06</span><span class="tag">单人向</span></div>
+      <div class="body"><h2>曜 · 闪闪发光的队长 你好</h2><p>精简原版树 + 6 枚曜皮肤像素头像挂饰（蓝丝带）</p><span class="file">yao.html</span></div>
+    </a>
+    <a class="card" href="yao2.html">
+      <div class="thumb"><img src="thumbs/07.jpg" alt="瑶 × 茶茶" loading="lazy"><span class="num">07</span><span class="tag">单人向</span></div>
+      <div class="body"><h2>瑶 × 茶茶</h2><p>精简原版树 + 8 枚云中君 × 瑶情侣像素挂饰（蓝丝带）</p><span class="file">yao2.html</span></div>
+    </a>
+    <a class="card" href="xishiyao.html">
+      <div class="thumb"><img src="thumbs/08.jpg" alt="西施 × 曜 CP" loading="lazy"><span class="num">08</span><span class="tag">CP向</span></div>
+      <div class="body"><h2>西施 × 曜 CP</h2><p>6 组配对像素挂饰：爱心双挂绳，同挂蓝丝带</p><span class="file">xishiyao.html</span></div>
+    </a>
+    <a class="card" href="yunzhongjun-yao.html">
+      <div class="thumb"><img src="thumbs/09.jpg" alt="云中君 × 瑶 CP" loading="lazy"><span class="num">09</span><span class="tag">CP向</span></div>
+      <div class="body"><h2>云中君 × 瑶 CP</h2><p>9 枚挂饰：绿发情侣、粉蓝情侣叠叠款、瑶皮肤等</p><span class="file">yunzhongjun-yao.html</span></div>
+    </a>
+    <a class="card" href="yaoshi.html">
+      <div class="thumb"><img src="thumbs/10.jpg" alt="曜 × 西施 CP" loading="lazy"><span class="num">10</span><span class="tag">CP向</span></div>
+      <div class="body"><h2>曜 × 西施 CP</h2><p>9 枚情侣像素挂饰：原皮、FMVP、诗语江南×李逍遥、续相思×螭龙剑等</p><span class="file">yaoshi.html</span></div>
+    </a>
+    <a class="card" href="xishi-rich.html">
+      <div class="thumb"><img src="thumbs/11.jpg" alt="西施 × 茶茶 · 最初最终版" loading="lazy"><span class="num">11</span><span class="tag">最初最终版</span></div>
+      <div class="body"><h2>西施 × 茶茶 · 最初最终版</h2><p>完整场景：巨龙、大粉莲、蒸笼、纸船与元素挂饰（保留）</p><span class="file">xishi-rich.html</span></div>
+    </a>
+    <a class="card" href="machao-rich.html">
+      <div class="thumb"><img src="thumbs/12.jpg" alt="马超 × 茶茶 · 最初最终版" loading="lazy"><span class="num">12</span><span class="tag">最初最终版</span></div>
+      <div class="body"><h2>马超 × 茶茶 · 最初最终版</h2><p>完整场景：皮肤特效挂饰、雪地法阵、流星闪电（保留）</p><span class="file">machao-rich.html</span></div>
+    </a>
+  </div>
+</main>
+<footer>MERRY CHRISTMAS · 2026</footer>
+</body>
+</html>
