@@ -321,11 +321,12 @@ document.querySelector('#replay').onclick=()=>{manual=true;start=performance.now
 document.querySelector('#snow').onclick=e=>{many=!many;e.currentTarget.setAttribute('aria-pressed',String(many));cancelAnimationFrame(raf);draw(performance.now())};
 // —— background music: auto-play on open (WeChat bridge / muted-start / first gesture fallback) + pause toggle ——
 const bgm=document.querySelector('#bgm'),mBtn=document.querySelector('#music');bgm.volume=.9;
-let bgmUserPaused=false,bgmWasPlaying=false,bgmMutedFallback=false,bgmBridgeDone=false,bgmGate=false,bgmGateTimer=0;
-function bgmUI(){const on=!bgm.paused&&!bgm.ended;mBtn.setAttribute('aria-pressed',String(on));mBtn.setAttribute('aria-label',on?'Pause background music':'Play background music');mBtn.textContent=on?'⏸ 暂停':'♪ 音乐'}
+let bgmUserPaused=false,bgmWasPlaying=false,bgmMutedFallback=false,bgmBridgeDone=false,bgmGate=false,bgmGateTimer=0,bgmManual=false;
+function bgmUI(){const on=bgmGate&&!bgm.paused&&!bgm.ended;mBtn.setAttribute('aria-pressed',String(on));mBtn.setAttribute('aria-label',on?'Pause background music':'Play background music');mBtn.textContent=on?'⏸ 暂停':'♪ 音乐'}
 bgm.addEventListener('play',bgmUI);bgm.addEventListener('pause',bgmUI);bgm.addEventListener('ended',bgmUI);
 function tryPlay(){
- if(!bgmGate||bgmUserPaused||!bgm.paused)return;
+ if(!bgmGate||bgmUserPaused||bgmManual||!bgm.paused)return;
+ if(bgm.muted)bgm.muted=false;
  const pr=bgm.play();
  if(pr&&pr.catch)pr.catch(()=>{
   if(bgmUserPaused||!bgm.paused)return;
@@ -337,21 +338,22 @@ function tryPlay(){
  });
 }
 function unlockBgm(){
- if(!bgmGate||bgmUserPaused)return;
+ if(bgmUserPaused||bgmManual)return;
+ if(!bgmGate){if(bgm.paused){bgm.muted=true;const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{})}return}
  if(bgm.muted)bgm.muted=false;
  if(bgm.paused){const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{})}
  bgmUI();
 }
-mBtn.addEventListener('click',e=>{e.stopPropagation();if(bgm.paused){bgmUserPaused=false;bgm.muted=false;const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{})}else{bgmUserPaused=true;bgm.pause()}bgmUI()});
+mBtn.addEventListener('click',e=>{e.stopPropagation();if(bgm.paused||!bgmGate||bgm.muted){bgmUserPaused=false;bgmManual=true;bgmGate=true;clearTimeout(bgmGateTimer);bgm.muted=false;try{bgm.currentTime=0}catch(_){}const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{})}else{bgmUserPaused=true;bgm.pause()}bgmUI()});
 ['pointerdown','pointerup','touchstart','touchend','mousedown','click','keydown','wheel'].forEach(ev=>{document.addEventListener(ev,e=>{if(e.target!==mBtn)unlockBgm()},{passive:true,capture:true})});
-function wxPlay(){if(!bgmGate||bgmUserPaused)return;try{bgm.muted=false;const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
-function wxBridge(){if(bgmBridgeDone||!bgmGate)return;wxPlay();try{if(window.WeixinJSBridge){bgmBridgeDone=true;WeixinJSBridge.invoke('getNetworkType',{},()=>{if(!bgmUserPaused){bgm.muted=false;try{bgm.play()}catch(e){}}})}}catch(e){}}
+function wxPlay(){if(bgmUserPaused||bgmManual)return;try{if(!bgmGate){bgm.muted=true}const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+function wxBridge(){if(bgmBridgeDone)return;wxPlay();try{if(window.WeixinJSBridge){bgmBridgeDone=true;WeixinJSBridge.invoke('getNetworkType',{},()=>{if(!bgmUserPaused&&!bgmManual){if(!bgmGate)bgm.muted=true;try{bgm.play()}catch(e){}}})}}catch(e){}}
 document.addEventListener('WeixinJSBridgeReady',wxBridge,false);
 if(typeof WeixinJSBridge!=='undefined')wxBridge();
 let wxTries=0;const wxTimer=setInterval(()=>{if(bgmBridgeDone){clearInterval(wxTimer);return}if(typeof WeixinJSBridge!=='undefined'){wxBridge();clearInterval(wxTimer);return}if(++wxTries>40)clearInterval(wxTimer)},250);
 bgm.addEventListener('canplay',tryPlay);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){bgmWasPlaying=!bgm.paused;if(bgmWasPlaying)bgm.pause()}else if(bgmWasPlaying&&!bgmUserPaused)tryPlay()});
 window.addEventListener('pageshow',tryPlay);
-bgmUI();bgmGate=false;clearTimeout(bgmGateTimer);bgmGateTimer=setTimeout(()=>{bgmGate=true;tryPlay()},6350);
+bgmUI();bgmGate=false;clearTimeout(bgmGateTimer);bgmGateTimer=setTimeout(()=>{bgmGate=true;if(!bgmManual&&!bgmUserPaused){bgm.muted=false;try{bgm.currentTime=0}catch(_){}if(bgm.paused){tryPlay()}else{const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{})}}bgmUI()},6350);
 new ResizeObserver(redraw).observe(canvas);motion.addEventListener('change',()=>{manual=false;redraw()});document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden)draw(performance.now())});redraw();
 </script></html>
