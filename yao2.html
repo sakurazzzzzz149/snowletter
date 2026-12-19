@@ -318,37 +318,58 @@ document.querySelector('#replay').onclick=()=>{manual=true;start=performance.now
 document.querySelector('#snow').onclick=e=>{many=!many;e.currentTarget.setAttribute('aria-pressed',String(many));cancelAnimationFrame(raf);draw(performance.now())};
 // —— background music: auto-play on open (WeChat bridge / muted-start / first gesture fallback) + pause toggle ——
 const bgm=document.querySelector('#bgm'),mBtn=document.querySelector('#music');bgm.volume=.9;
-let bgmUserPaused=false,bgmWasPlaying=false,bgmMutedFallback=false,bgmBridgeDone=false;
+let bgmUserPaused=false,bgmWasPlaying=false,bgmMutedFallback=false,bgmBridgeTries=0;
 function bgmUI(){const on=!bgm.paused&&!bgm.ended;mBtn.setAttribute('aria-pressed',String(on));mBtn.setAttribute('aria-label',on?'Pause background music':'Play background music');mBtn.textContent=on?'⏸ 暂停':'♪ 音乐'}
 bgm.addEventListener('play',bgmUI);bgm.addEventListener('pause',bgmUI);bgm.addEventListener('ended',bgmUI);
 function tryPlay(){
  if(bgmUserPaused||!bgm.paused)return;
- const pr=bgm.play();
+ let pr;try{pr=bgm.play()}catch(e){pr=null}
  if(pr&&pr.catch)pr.catch(()=>{
   if(bgmUserPaused||!bgm.paused)return;
   if(!bgmMutedFallback){
    bgmMutedFallback=true;bgm.muted=true;
-   const pr2=bgm.play();
-   if(pr2&&pr2.then)pr2.then(()=>{bgmUI();setTimeout(()=>{if(!bgmUserPaused&&bgm.muted)bgm.muted=false;bgmUI()},80)}).catch(()=>{bgmMutedFallback=false;bgm.muted=false});
+   let pr2;try{pr2=bgm.play()}catch(e){pr2=null}
+   if(pr2&&pr2.then)pr2.then(()=>{bgmUI();setTimeout(()=>{if(!bgmUserPaused&&bgm.muted)bgm.muted=false;bgmUI()},120)}).catch(()=>{bgmMutedFallback=false;bgm.muted=false});
   }
  });
 }
 function unlockBgm(){
  if(bgmUserPaused)return;
- if(bgm.muted)bgm.muted=false;
- if(bgm.paused){const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{})}
+ if(bgm.muted)bgm.muted=false;bgmMutedFallback=false;
+ if(bgm.paused){try{const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
  bgmUI();
 }
-mBtn.addEventListener('click',e=>{e.stopPropagation();if(bgm.paused){bgmUserPaused=false;bgm.muted=false;const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{})}else{bgmUserPaused=true;bgm.pause()}bgmUI()});
-['pointerdown','pointerup','touchstart','touchend','mousedown','click','keydown','wheel'].forEach(ev=>{document.addEventListener(ev,e=>{if(e.target!==mBtn)unlockBgm()},{passive:true,capture:true})});
-function wxPlay(){if(bgmUserPaused)return;try{bgm.muted=false;const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
-function wxBridge(){if(bgmBridgeDone)return;wxPlay();try{if(window.WeixinJSBridge){bgmBridgeDone=true;WeixinJSBridge.invoke('getNetworkType',{},()=>{if(!bgmUserPaused){bgm.muted=false;try{bgm.play()}catch(e){}}})}}catch(e){}}
-document.addEventListener('WeixinJSBridgeReady',wxBridge,false);
-if(typeof WeixinJSBridge!=='undefined')wxBridge();
-let wxTries=0;const wxTimer=setInterval(()=>{if(bgmBridgeDone){clearInterval(wxTimer);return}if(typeof WeixinJSBridge!=='undefined'){wxBridge();clearInterval(wxTimer);return}if(++wxTries>40)clearInterval(wxTimer)},250);
-bgm.addEventListener('canplay',tryPlay);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){bgmWasPlaying=!bgm.paused;if(bgmWasPlaying)bgm.pause()}else if(bgmWasPlaying&&!bgmUserPaused)tryPlay()});
-window.addEventListener('pageshow',tryPlay);
-tryPlay();[60,250,700,1500].forEach(d=>setTimeout(tryPlay,d));bgmUI();
+mBtn.addEventListener('click',e=>{e.stopPropagation();if(bgm.paused){bgmUserPaused=false;bgm.muted=false;bgmMutedFallback=false;try{const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}else{bgmUserPaused=true;bgm.pause()}bgmUI()});
+function wxPlay(){
+ if(bgmUserPaused)return;
+ try{bgm.muted=false;const pr=bgm.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}
+ try{
+  if(window.WeixinJSBridge&&WeixinJSBridge.invoke){
+   WeixinJSBridge.invoke('getNetworkType',{},()=>{
+    if(bgmUserPaused)return;
+    bgm.muted=false;let pr;try{pr=bgm.play()}catch(e){pr=null}
+    if(pr&&pr.catch)pr.catch(()=>{
+      if(bgmUserPaused)return;
+      if(!bgmMutedFallback){bgmMutedFallback=true;bgm.muted=true;let p2;try{p2=bgm.play()}catch(e){p2=null}
+       if(p2&&p2.then)p2.then(()=>{setTimeout(()=>{if(!bgmUserPaused&&bgm.muted)bgm.muted=false;bgmUI()},120)}).catch(()=>{bgmMutedFallback=false;bgm.muted=false});}
+    });
+    bgmUI();
+   });
+  }
+ }catch(e){}
+}
+document.addEventListener('WeixinJSBridgeReady',()=>{wxPlay();setTimeout(wxPlay,300);setTimeout(wxPlay,900);setTimeout(wxPlay,1800)},false);
+if(typeof WeixinJSBridge!=='undefined'){wxPlay();setTimeout(wxPlay,300);setTimeout(wxPlay,900);setTimeout(wxPlay,1800)}
+const wxTimer=setInterval(()=>{
+ if(bgmUserPaused||!bgm.paused||bgmBridgeTries>24){clearInterval(wxTimer);return}
+ if(typeof WeixinJSBridge!=='undefined')wxPlay();
+ bgmBridgeTries++;
+},400);
+[...'pointerdown pointerup touchstart touchend mousedown click keydown wheel'.split(' ')].forEach(ev=>{document.addEventListener(ev,e=>{if(e.target!==mBtn)unlockBgm()},{passive:true,capture:true})});
+bgm.addEventListener('loadeddata',()=>{tryPlay();if(window.WeixinJSBridge)wxPlay()});
+bgm.addEventListener('canplay',()=>{tryPlay();if(window.WeixinJSBridge)wxPlay()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){bgmWasPlaying=!bgm.paused;if(bgmWasPlaying)bgm.pause()}else if(bgmWasPlaying&&!bgmUserPaused){tryPlay();if(window.WeixinJSBridge)wxPlay()}});
+window.addEventListener('pageshow',()=>{tryPlay();if(window.WeixinJSBridge)wxPlay()});
+tryPlay();[60,250,700,1500,2600,4000].forEach(d=>setTimeout(()=>{tryPlay();if(window.WeixinJSBridge)wxPlay()},d));bgmUI();
 new ResizeObserver(redraw).observe(canvas);motion.addEventListener('change',()=>{manual=false;redraw()});document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden)draw(performance.now())});redraw();
 </script></html>
