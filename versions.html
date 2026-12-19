@@ -5,177 +5,307 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snowletter · 版本汇总</title>
 <style>
-  :root{--bg:#070d1b;--card:#0f1a30;--line:rgba(160,200,255,.18);--ink:#eef4ff;--dim:#a9bad6;--gold:#f6d28a;--cyan:#9fe7ff}
+  :root{
+    --bg:#060b18;--ink:#eef4ff;--dim:#a7b9d6;--line:rgba(160,200,255,.16);
+    --gold:#f6d28a;--cyan:#9fe7ff;--ice:#b7cdff;--pink:#ffb1d2;
+  }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{min-height:100vh;background:
-     radial-gradient(1100px 500px at 50% -8%,rgba(120,170,255,.22),transparent 60%),
-     radial-gradient(700px 420px at 8% 30%,rgba(255,220,160,.08),transparent 70%),
-     radial-gradient(700px 420px at 92% 62%,rgba(150,120,255,.12),transparent 70%),
-     var(--bg);color:var(--ink);font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;}
-  header{position:relative;text-align:center;padding:58px 20px 12px}
-  .kicker{font:500 12px/1 "Noto Serif SC",Georgia,serif;letter-spacing:.5em;color:var(--cyan);opacity:.85;margin-bottom:16px}
-  h1{margin:0;font-weight:500;font-size:clamp(28px,4.4vw,44px);letter-spacing:.08em;color:#fff;text-shadow:0 0 28px rgba(160,210,255,.45)}
-  header p{margin:14px auto 0;max-width:720px;color:var(--dim);font-size:14px;line-height:1.8;letter-spacing:.04em}
-  main{position:relative;max-width:1060px;margin:0 auto;padding:8px 22px 64px}
-  .list{display:flex;flex-direction:column;gap:16px}
-  .section{display:flex;align-items:center;gap:14px;margin:26px 0 4px}
-  .section:first-child{margin-top:8px}
-  .sec-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(160,200,255,.32),transparent)}
-  .sec-title{margin:0;font-weight:500;font-size:15px;letter-spacing:.22em;color:var(--cyan);white-space:nowrap}
-  .row{display:flex;align-items:stretch;gap:20px;background:linear-gradient(180deg,rgba(20,34,62,.94),rgba(11,20,38,.96));
-     border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.32)}
-  .thumb{position:relative;flex:0 0 300px;aspect-ratio:16/9;background:#050a16;display:block;overflow:hidden}
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .num{position:absolute;left:10px;top:10px;width:32px;height:32px;border-radius:50%;background:rgba(6,14,28,.8);border:1px solid rgba(180,220,255,.35);
-     display:flex;align-items:center;justify-content:center;font:600 13px/1 Georgia,serif;color:var(--gold)}
-  .info{flex:1;padding:16px 22px 16px 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+  html{scroll-behavior:smooth}
+  body{margin:0;min-height:100vh;color:var(--ink);
+    background:
+      radial-gradient(1000px 520px at 50% -10%,rgba(120,170,255,.25),transparent 62%),
+      radial-gradient(680px 420px at 4% 28%,rgba(255,220,160,.07),transparent 70%),
+      radial-gradient(760px 460px at 96% 68%,rgba(160,120,255,.12),transparent 70%),
+      linear-gradient(180deg,#070d1d 0%,#060b17 55%,#070c19 100%);
+    background-attachment:fixed;
+    font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.75;background-image:
+      radial-gradient(1.2px 1.2px at 8% 15%,rgba(255,255,255,.8) 50%,transparent 51%),
+      radial-gradient(1px 1px at 23% 44%,rgba(255,255,255,.5) 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 42% 23%,rgba(210,235,255,.65) 50%,transparent 51%),
+      radial-gradient(1px 1px at 67% 12%,rgba(255,255,255,.65) 50%,transparent 51%),
+      radial-gradient(1.4px 1.4px at 81% 37%,rgba(255,240,210,.55) 50%,transparent 51%),
+      radial-gradient(1px 1px at 93% 74%,rgba(255,255,255,.45) 50%,transparent 51%),
+      radial-gradient(1.3px 1.3px at 14% 82%,rgba(180,220,255,.5) 50%,transparent 51%),
+      radial-gradient(1px 1px at 56% 91%,rgba(255,255,255,.4) 50%,transparent 51%);
+    background-size:640px 640px,560px 560px,720px 720px,600px 600px,680px 680px,760px 760px,640px 640px,700px 700px;
+  }
+  header{position:relative;z-index:1;text-align:center;padding:72px 22px 22px}
+  .kicker{font-size:11px;letter-spacing:.52em;color:var(--cyan);opacity:.85;margin-bottom:18px;text-transform:uppercase}
+  h1{margin:0;font-weight:500;font-size:clamp(32px,5vw,52px);letter-spacing:.14em;
+     background:linear-gradient(180deg,#ffffff 0%,#e7f1ff 48%,#a9c4e8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+     filter:drop-shadow(0 0 26px rgba(150,200,255,.38))}
+  .orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 0;max-width:460px;color:var(--gold);font-size:13px}
+  .orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(246,210,138,.55),transparent)}
+  header p{margin:14px auto 0;max-width:660px;color:var(--dim);font-size:13.5px;line-height:1.9;letter-spacing:.05em}
+  .nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px auto 0;max-width:820px}
+  .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;text-decoration:none;font-size:12.5px;letter-spacing:.08em;
+    color:#dbe8fb;border:1px solid rgba(160,200,255,.22);background:rgba(15,26,48,.65);transition:.2s}
+  .chip b{font:600 11px/1 Georgia,serif;opacity:.85}
+  .chip i{font-style:normal;font-size:10.5px;opacity:.5;margin-left:2px}
+  .chip:hover{transform:translateY(-1px);border-color:rgba(180,225,255,.55);background:rgba(30,52,88,.75)}
+  .chip-orig b{color:var(--cyan)} .chip-solo b{color:var(--ice)} .chip-cp b{color:var(--pink)} .chip-rich b{color:var(--gold)}
+  main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:14px 24px 60px}
+  .section{display:flex;align-items:baseline;gap:14px;margin:40px 2px 16px;padding-bottom:10px;border-bottom:1px solid rgba(160,200,255,.14)}
+  .section:first-child{margin-top:16px}
+  .sec-num{font:600 15px/1 "Noto Serif SC",Georgia,serif;letter-spacing:.06em;color:var(--gold);opacity:.9;
+     width:28px;height:28px;border:1px solid rgba(246,210,138,.45);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+  #orig .sec-num{color:var(--cyan);border-color:rgba(159,231,255,.45)}
+  #solo .sec-num{color:var(--ice);border-color:rgba(183,205,255,.45)}
+  #cp .sec-num{color:var(--pink);border-color:rgba(255,177,210,.45)}
+  .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .sec-head h2{margin:0;font-weight:500;font-size:19px;letter-spacing:.16em;color:#f2f7ff}
+  .sec-sub{font-size:12px;color:var(--dim);letter-spacing:.08em}
+  .sec-count{margin-left:auto;font:11px/1 Consolas,Menlo,monospace;color:rgba(160,190,225,.55);letter-spacing:.08em;white-space:nowrap}
+  .row{position:relative;display:flex;gap:22px;margin-bottom:16px;padding:14px;border-radius:18px;
+    background:linear-gradient(145deg,rgba(21,36,64,.9) 0%,rgba(11,19,36,.96) 62%,rgba(10,17,32,.98) 100%);
+    border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+    --accent:var(--ice);
+  }
+  .row.cat-orig{--accent:var(--cyan)} .row.cat-solo{--accent:var(--ice)} .row.cat-cp{--accent:var(--pink)} .row.cat-rich{--accent:var(--gold)}
+  .row:hover{transform:translateY(-3px);border-color:rgba(180,225,255,.38);box-shadow:0 24px 58px rgba(8,24,52,.55),0 0 0 1px rgba(180,225,255,.08) inset}
+  .row:before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:2px;border-radius:2px;background:linear-gradient(180deg,transparent,var(--accent),transparent);opacity:.75}
+  .thumb{position:relative;flex:0 0 320px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#050a16;display:block;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);align-self:center}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .row:hover .thumb img{transform:scale(1.045)}
+  .thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,22,.18),transparent 35%,rgba(4,10,22,.42));pointer-events:none}
+  .num{position:absolute;left:10px;top:10px;z-index:1;width:34px;height:34px;border-radius:50%;background:rgba(5,12,26,.78);backdrop-filter:blur(4px);
+    border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);display:flex;align-items:center;justify-content:center;
+    font:600 13px/1 Georgia,serif;color:var(--accent);letter-spacing:.02em}
+  .info{flex:1;min-width:0;padding:8px 10px 6px 0;display:flex;flex-direction:column}
   .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .tag{padding:3px 9px;border-radius:999px;background:rgba(6,14,28,.72);border:1px solid rgba(180,220,255,.28);font-size:11px;letter-spacing:.08em;color:var(--cyan)}
-  .tag.gold{color:var(--gold);border-color:rgba(246,210,138,.4)}
-  .file{font:11px/1.4 Consolas,Menlo,monospace;color:rgba(160,190,225,.55)}
-  h2{margin:2px 0 0;font-weight:500;font-size:18px;letter-spacing:.02em}
-  h2 a{color:#f6f9ff;text-decoration:none}
-  h2 a:hover{text-decoration:underline}
-  .info p{margin:0;font-size:13px;line-height:1.7;color:var(--dim)}
-  .links{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
-  .btn{display:inline-block;padding:6px 13px;border-radius:8px;border:1px solid rgba(180,225,255,.4);color:#dff4ff;text-decoration:none;font-size:12px;letter-spacing:.06em;background:rgba(30,60,100,.35)}
-  .btn:hover{background:rgba(60,110,170,.4)}
-  .url{font:11px/1.5 Consolas,Menlo,monospace;color:rgba(160,200,235,.65);text-decoration:none;word-break:break-all}
-  .url:hover{text-decoration:underline}
-  .urllabel{font-size:12px;color:var(--dim);letter-spacing:.08em}
-  footer{position:relative;text-align:center;color:rgba(160,185,220,.55);font-size:12px;letter-spacing:.18em;padding:0 20px 40px}
-  @media(max-width:760px){
-    header{padding:42px 16px 12px}main{padding:8px 14px 46px}
-    .row{flex-direction:column;gap:0}
-    .thumb{flex:none;width:100%}
-    .info{padding:14px 16px 16px}
-    .section{margin:20px 0 2px}
+  .tag{padding:3px 10px;border-radius:999px;font-size:11px;letter-spacing:.12em;
+    color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+  .file{font:11px/1.4 Consolas,Menlo,monospace;color:rgba(150,180,215,.55);letter-spacing:.02em}
+  h2{margin:9px 0 0;font-weight:500;font-size:20px;line-height:1.35;letter-spacing:.03em}
+  h2 a{color:#f7faff;text-decoration:none;transition:color .2s}
+  h2 a:hover{color:var(--accent)}
+  .info p{margin:7px 0 0;font-size:13px;line-height:1.75;color:var(--dim);letter-spacing:.02em}
+  .linkbar{margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:10px;min-width:0}
+  .lbl{flex:0 0 auto;font-size:11px;letter-spacing:.16em;color:rgba(150,185,225,.7);padding:2px 7px;border-radius:5px;background:rgba(160,200,255,.07);border:1px solid rgba(160,200,255,.15)}
+  .url{flex:1;min-width:0;font:11px/1.5 Consolas,Menlo,monospace;color:rgba(165,205,240,.72);text-decoration:none;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+  .url:hover{color:#dff4ff;text-decoration:underline}
+  .btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9px;text-decoration:none;font-size:12px;letter-spacing:.08em;
+    color:#04101e;background:linear-gradient(135deg,#e9f6ff,#b9dcff);border:1px solid rgba(255,255,255,.5);box-shadow:0 4px 16px rgba(140,200,255,.22);transition:.2s;font-weight:600}
+  .btn span{transition:transform .2s}
+  .btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .btn:hover span{transform:translateX(2px)}
+  footer{position:relative;z-index:1;text-align:center;color:rgba(150,178,215,.5);font-size:11px;letter-spacing:.24em;padding:6px 20px 46px}
+  footer b{color:rgba(246,210,138,.75);font-weight:400}
+  @media(max-width:820px){
+    .thumb{flex-basis:250px}
+    .url{display:none}
+    .linkbar{gap:8px}
+    .btn{margin-left:auto}
+    .lbl{display:none}
+  }
+  @media(max-width:640px){
+    header{padding:48px 16px 14px}
+    main{padding:8px 14px 44px}
+    .section{margin:28px 2px 12px}
+    .row{flex-direction:column;gap:0;padding:12px}
+    .thumb{flex:none;width:100%;aspect-ratio:16/9}
+    .info{padding:12px 4px 4px}
+    h2{font-size:18px}
+    .linkbar{margin-top:10px}
+    .url{display:block;white-space:normal;overflow-wrap:anywhere;width:100%}
+    .linkbar{flex-wrap:wrap}
+    .lbl{display:inline-block}
+    .btn{margin-left:auto}
   }
 </style>
 </head>
 <body>
 <header>
-  <div class="kicker">SNOWLETTER · 寄一场雪</div>
+  <div class="kicker">Snowletter · 寄一场雪</div>
   <h1>版本汇总</h1>
-  <p>全部 12 个版本重新按「一 · 原版 → 二 · 英雄单人向 → 三 · CP 向 → 四 · 最初最终版」分组排列，每个版本单独一行。点击缩略图、标题或「打开页面」均可进入对应页面。</p>
+  <div class="orn"><i></i><span>✦</span><i></i></div>
+  <p>共 12 个版本，按「原版 → 英雄单人向 → CP 向 → 最初最终版」分类整理。每个版本单独列出，并附上对应的页面链接与文件名，点击缩略图、标题或「打开页面」即可进入。</p>
+  <nav class="nav"><a class="chip chip-orig" href="#orig"><b>一</b>原版<i>1</i></a><a class="chip chip-solo" href="#solo"><b>二</b>英雄单人向<i>6</i></a><a class="chip chip-cp" href="#cp"><b>三</b>CP 向<i>3</i></a><a class="chip chip-rich" href="#rich"><b>四</b>最初最终版<i>2</i></a></nav>
 </header>
 <main>
-  <div class="list">
-    <div class="section"><span class="sec-line"></span><h2 class="sec-title">一 · 原版</h2><span class="sec-line"></span></div>
-    <article class="row">
-      <a class="thumb" href="snowletter-original.html"><img src="thumbs/01.jpg" alt="原版 · 茶茶天天开心" loading="lazy"><span class="num">01</span></a>
+    <div class="section" id="orig">
+      <span class="sec-num">一</span>
+      <div class="sec-head"><h2>原版</h2><span class="sec-sub">最开始的极简原版树</span></div>
+      <span class="sec-count">01 个版本</span>
+    </div>
+    <article class="row cat-orig">
+      <a class="thumb" href="snowletter-original.html" aria-label="原版 · 茶茶天天开心"><img src="thumbs/01.jpg" alt="原版 · 茶茶天天开心" loading="lazy"><span class="num">01</span></a>
       <div class="info">
-        <div class="meta"><span class="tag ">原版</span><span class="file">snowletter-original.html</span></div>
+        <div class="meta"><span class="tag">原版</span><span class="file">snowletter-original.html</span></div>
         <h2><a href="snowletter-original.html">原版 · 茶茶天天开心</a></h2>
         <p>极简原版树：彩灯丝带、礼物、雪花与星空，无英雄挂饰</p>
-        <div class="links"><span class="urllabel">链接：</span><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/snowletter-original.html">https://sakurazzzzzz149.github.io/snowletter/snowletter-original.html</a><a class="btn" href="snowletter-original.html">打开页面 →</a></div>
+        <div class="linkbar">
+          <span class="lbl">链接</span>
+          <a class="url" href="https://sakurazzzzzz149.github.io/snowletter/snowletter-original.html" title="https://sakurazzzzzz149.github.io/snowletter/snowletter-original.html">https://sakurazzzzzz149.github.io/snowletter/snowletter-original.html</a>
+          <a class="btn" href="snowletter-original.html">打开页面 <span>→</span></a>
+        </div>
       </div>
     </article>
-    <div class="section"><span class="sec-line"></span><h2 class="sec-title">二 · 英雄单人向</h2><span class="sec-line"></span></div>
-    <article class="row">
-      <a class="thumb" href="index.html"><img src="thumbs/02.jpg" alt="西施 × 茶茶" loading="lazy"><span class="num">02</span></a>
+    <div class="section" id="solo">
+      <span class="sec-num">二</span>
+      <div class="sec-head"><h2>英雄单人向</h2><span class="sec-sub">每位英雄各自的圣诞树版本</span></div>
+      <span class="sec-count">06 个版本</span>
+    </div>
+    <article class="row cat-solo">
+      <a class="thumb" href="index.html" aria-label="西施 × 茶茶"><img src="thumbs/02.jpg" alt="西施 × 茶茶" loading="lazy"><span class="num">02</span></a>
       <div class="info">
-        <div class="meta"><span class="tag ">单人向</span><span class="file">index.html</span></div>
+        <div class="meta"><span class="tag">单人向</span><span class="file">index.html</span></div>
         <h2><a href="index.html">西施 × 茶茶</a></h2>
         <p>精简原版树 + 7 枚西施皮肤像素头像挂饰（蓝丝带）</p>
-        <div class="links"><span class="urllabel">链接：</span><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/index.html">https://sakurazzzzzz149.github.io/snowletter/index.html</a><a class="btn" href="index.html">打开页面 →</a></div>
+        <div class="linkbar">
+          <span class="lbl">链接</span>
+          <a class="url" href="https://sakurazzzzzz149.github.io/snowletter/index.html" title="https://sakurazzzzzz149.github.io/snowletter/index.html">https://sakurazzzzzz149.github.io/snowletter/index.html</a>
+          <a class="btn" href="index.html">打开页面 <span>→</span></a>
+        </div>
       </div>
     </article>
-    <article class="row">
-      <a class="thumb" href="machao.html"><img src="thumbs/03.jpg" alt="马超 × 茶茶" loading="lazy"><span class="num">03</span></a>
+    <article class="row cat-solo">
+      <a class="thumb" href="machao.html" aria-label="马超 × 茶茶"><img src="thumbs/03.jpg" alt="马超 × 茶茶" loading="lazy"><span class="num">03</span></a>
       <div class="info">
-        <div class="meta"><span class="tag ">单人向</span><span class="file">machao.html</span></div>
+        <div class="meta"><span class="tag">单人向</span><span class="file">machao.html</span></div>
         <h2><a href="machao.html">马超 × 茶茶</a></h2>
         <p>精简原版树 + 7 枚马超皮肤像素头像挂饰（蓝丝带）</p>
-        <div class="links"><span class="urllabel">链接：</span><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/machao.html">https://sakurazzzzzz149.github.io/snowletter/machao.html</a><a class="btn" href="machao.html">打开页面 →</a></div>
+        <div class="linkbar">
+          <span class="lbl">链接</span>
+          <a class="url" href="https://sakurazzzzzz149.github.io/snowletter/machao.html" title="https://sakurazzzzzz149.github.io/snowletter/machao.html">https://sakurazzzzzz149.github.io/snowletter/machao.html</a>
+          <a class="btn" href="machao.html">打开页面 <span>→</span></a>
+        </div>
       </div>
     </article>
-    <article class="row">
-      <a class="thumb" href="xiaoqiao.html"><img src="thumbs/04.jpg" alt="小乔 × 茶茶" loading="lazy"><span class="num">04</span></a>
+    <article class="row cat-solo">
+      <a class="thumb" href="xiaoqiao.html" aria-label="小乔 × 茶茶"><img src="thumbs/04.jpg" alt="小乔 × 茶茶" loading="lazy"><span class="num">04</span></a>
       <div class="info">
-        <div class="meta"><span class="tag ">单人向</span><span class="file">xiaoqiao.html</span></div>
+        <div class="meta"><span class="tag">单人向</span><span class="file">xiaoqiao.html</span></div>
         <h2><a href="xiaoqiao.html">小乔 × 茶茶</a></h2>
         <p>精简原版树 + 12 枚小乔皮肤像素头像挂饰（蓝丝带）</p>
-        <div class="links"><span class="urllabel">链接：</span><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/xiaoqiao.html">https://sakurazzzzzz149.github.io/snowletter/xiaoqiao.html</a><a class="btn" href="xiaoqiao.html">打开页面 →</a></div>
+        <div class="linkbar">
+          <span class="lbl">链接</span>
+          <a class="url" href="https://sakurazzzzzz149.github.io/snowletter/xiaoqiao.html" title="https://sakurazzzzzz149.github.io/snowletter/xiaoqiao.html">https://sakurazzzzzz149.github.io/snowletter/xiaoqiao.html</a>
+          <a class="btn" href="xiaoqiao.html">打开页面 <span>→</span></a>
+        </div>
       </div>
     </article>
-    <article class="row">
-      <a class="thumb" href="anqila.html"><img src="thumbs/05.jpg" alt="安琪拉 × 茶茶" loading="lazy"><span class="num">05</span></a>
+    <article class="row cat-solo">
+      <a class="thumb" href="anqila.html" aria-label="安琪拉 × 茶茶"><img src="thumbs/05.jpg" alt="安琪拉 × 茶茶" loading="lazy"><span class="num">05</span></a>
       <div class="info">
-        <div class="meta"><span class="tag ">单人向</span><span class="file">anqila.html</span></div>
+        <div class="meta"><span class="tag">单人向</span><span class="file">anqila.html</span></div>
         <h2><a href="anqila.html">安琪拉 × 茶茶</a></h2>
         <p>精简原版树 + 11 枚安琪拉皮肤像素头像挂饰（蓝丝带）</p>
-        <div class="links"><span class="urllabel">链接：</span><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/anqila.html">https://sakurazzzzzz149.github.io/snowletter/anqila.html</a><a class="btn" href="anqila.html">打开页面 →</a></div>
+        <div class="linkbar">
+          <span class="lbl">链接</span>
+          <a class="url" href="https://sakurazzzzzz149.github.io/snowletter/anqila.html" title="https://sakurazzzzzz149.github.io/snowletter/anqila.html">https://sakurazzzzzz149.github.io/snowletter/anqila.html</a>
+          <a class="btn" href="anqila.html">打开页面 <span>→</span></a>
+        </div>
       </div>
     </article>
-    <article class="row">
-      <a class="thumb" href="yao.html"><img src="thumbs/06.jpg" alt="曜 · 闪闪发光的队长 你好" loading="lazy"><span class="num">06</span></a>
+    <article class="row cat-solo">
+      <a class="thumb" href="yao.html" aria-label="曜 · 闪闪发光的队长 你好"><img src="thumbs/06.jpg" alt="曜 · 闪闪发光的队长 你好" loading="lazy"><span class="num">06</span></a>
       <div class="info">
-        <div class="meta"><span class="tag ">单人向</span><span class="file">yao.html</span></div>
+        <div class="meta"><span class="tag">单人向</span><span class="file">yao.html</span></div>
         <h2><a href="yao.html">曜 · 闪闪发光的队长 你好</a></h2>
         <p>精简原版树 + 6 枚曜皮肤像素头像挂饰（蓝丝带）</p>
-        <div class="links"><span class="urllabel">链接：</span><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/yao.html">https://sakurazzzzzz149.github.io/snowletter/yao.html</a><a class="btn" href="yao.html">打开页面 →</a></div>
+        <div class="linkbar">
+          <span class="lbl">链接</span>
+          <a class="url" href="https://sakurazzzzzz149.github.io/snowletter/yao.html" title="https://sakurazzzzzz149.github.io/snowletter/yao.html">https://sakurazzzzzz149.github.io/snowletter/yao.html</a>
+          <a class="btn" href="yao.html">打开页面 <span>→</span></a>
+        </div>
       </div>
     </article>
-    <article class="row">
-      <a class="thumb" href="yunzhongjun-yao.html"><img src="thumbs/09.jpg" alt="瑶 × 茶茶" loading="lazy"><span class="num">07</span></a>
+    <article class="row cat-solo">
+      <a class="thumb" href="yunzhongjun-yao.html" aria-label="瑶 × 茶茶"><img src="thumbs/09.jpg" alt="瑶 × 茶茶" loading="lazy"><span class="num">07</span></a>
       <div class="info">
-        <div class="meta"><span class="tag ">单人向</span><span class="file">yunzhongjun-yao.html</span></div>
+        <div class="meta"><span class="tag">单人向</span><span class="file">yunzhongjun-yao.html</span></div>
         <h2><a href="yunzhongjun-yao.html">瑶 × 茶茶</a></h2>
         <p>精简原版树 + 9 枚瑶皮肤像素头像挂饰（蓝丝带）</p>
-        <div class="links"><span class="urllabel">链接：</span><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/yunzhongjun-yao.html">https://sakurazzzzzz149.github.io/snowletter/yunzhongjun-yao.html</a><a class="btn" href="yunzhongjun-yao.html">打开页面 →</a></div>
+        <div class="linkbar">
+          <span class="lbl">链接</span>
+          <a class="url" href="https://sakurazzzzzz149.github.io/snowletter/yunzhongjun-yao.html" title="https://sakurazzzzzz149.github.io/snowletter/yunzhongjun-yao.html">https://sakurazzzzzz149.github.io/snowletter/yunzhongjun-yao.html</a>
+          <a class="btn" href="yunzhongjun-yao.html">打开页面 <span>→</span></a>
+        </div>
       </div>
     </article>
-    <div class="section"><span class="sec-line"></span><h2 class="sec-title">三 · CP 向</h2><span class="sec-line"></span></div>
-    <article class="row">
-      <a class="thumb" href="xishiyao.html"><img src="thumbs/08.jpg" alt="西施 × 曜 CP" loading="lazy"><span class="num">08</span></a>
+    <div class="section" id="cp">
+      <span class="sec-num">三</span>
+      <div class="sec-head"><h2>CP 向</h2><span class="sec-sub">成双成对的情侣款版本</span></div>
+      <span class="sec-count">03 个版本</span>
+    </div>
+    <article class="row cat-cp">
+      <a class="thumb" href="xishiyao.html" aria-label="西施 × 曜 CP"><img src="thumbs/08.jpg" alt="西施 × 曜 CP" loading="lazy"><span class="num">08</span></a>
       <div class="info">
-        <div class="meta"><span class="tag ">CP向</span><span class="file">xishiyao.html</span></div>
+        <div class="meta"><span class="tag">CP向</span><span class="file">xishiyao.html</span></div>
         <h2><a href="xishiyao.html">西施 × 曜 CP</a></h2>
         <p>6 组配对像素挂饰：爱心双挂绳，同挂蓝丝带</p>
-        <div class="links"><span class="urllabel">链接：</span><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/xishiyao.html">https://sakurazzzzzz149.github.io/snowletter/xishiyao.html</a><a class="btn" href="xishiyao.html">打开页面 →</a></div>
+        <div class="linkbar">
+          <span class="lbl">链接</span>
+          <a class="url" href="https://sakurazzzzzz149.github.io/snowletter/xishiyao.html" title="https://sakurazzzzzz149.github.io/snowletter/xishiyao.html">https://sakurazzzzzz149.github.io/snowletter/xishiyao.html</a>
+          <a class="btn" href="xishiyao.html">打开页面 <span>→</span></a>
+        </div>
       </div>
     </article>
-    <article class="row">
-      <a class="thumb" href="yaoshi.html"><img src="thumbs/10.jpg" alt="曜 × 西施 CP" loading="lazy"><span class="num">09</span></a>
+    <article class="row cat-cp">
+      <a class="thumb" href="yaoshi.html" aria-label="曜 × 西施 CP"><img src="thumbs/10.jpg" alt="曜 × 西施 CP" loading="lazy"><span class="num">09</span></a>
       <div class="info">
-        <div class="meta"><span class="tag ">CP向</span><span class="file">yaoshi.html</span></div>
+        <div class="meta"><span class="tag">CP向</span><span class="file">yaoshi.html</span></div>
         <h2><a href="yaoshi.html">曜 × 西施 CP</a></h2>
         <p>9 枚情侣像素挂饰：原皮、FMVP、诗语江南×李逍遥、续相思×螭龙剑等</p>
-        <div class="links"><span class="urllabel">链接：</span><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/yaoshi.html">https://sakurazzzzzz149.github.io/snowletter/yaoshi.html</a><a class="btn" href="yaoshi.html">打开页面 →</a></div>
+        <div class="linkbar">
+          <span class="lbl">链接</span>
+          <a class="url" href="https://sakurazzzzzz149.github.io/snowletter/yaoshi.html" title="https://sakurazzzzzz149.github.io/snowletter/yaoshi.html">https://sakurazzzzzz149.github.io/snowletter/yaoshi.html</a>
+          <a class="btn" href="yaoshi.html">打开页面 <span>→</span></a>
+        </div>
       </div>
     </article>
-    <article class="row">
-      <a class="thumb" href="yao2.html"><img src="thumbs/07.jpg" alt="云中君 × 瑶（情侣像素挂饰）" loading="lazy"><span class="num">10</span></a>
+    <article class="row cat-cp">
+      <a class="thumb" href="yao2.html" aria-label="云中君 × 瑶（情侣像素挂饰）"><img src="thumbs/07.jpg" alt="云中君 × 瑶（情侣像素挂饰）" loading="lazy"><span class="num">10</span></a>
       <div class="info">
-        <div class="meta"><span class="tag ">CP向</span><span class="file">yao2.html</span></div>
+        <div class="meta"><span class="tag">CP向</span><span class="file">yao2.html</span></div>
         <h2><a href="yao2.html">云中君 × 瑶（情侣像素挂饰）</a></h2>
         <p>情侣像素挂饰版：8 枚云中君 × 瑶双人像素挂饰（蓝丝带）</p>
-        <div class="links"><span class="urllabel">链接：</span><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/yao2.html">https://sakurazzzzzz149.github.io/snowletter/yao2.html</a><a class="btn" href="yao2.html">打开页面 →</a></div>
+        <div class="linkbar">
+          <span class="lbl">链接</span>
+          <a class="url" href="https://sakurazzzzzz149.github.io/snowletter/yao2.html" title="https://sakurazzzzzz149.github.io/snowletter/yao2.html">https://sakurazzzzzz149.github.io/snowletter/yao2.html</a>
+          <a class="btn" href="yao2.html">打开页面 <span>→</span></a>
+        </div>
       </div>
     </article>
-    <div class="section"><span class="sec-line"></span><h2 class="sec-title">四 · 最初最终版</h2><span class="sec-line"></span></div>
-    <article class="row">
-      <a class="thumb" href="xishi-rich.html"><img src="thumbs/11.jpg" alt="西施 × 茶茶 · 最初最终版" loading="lazy"><span class="num">11</span></a>
+    <div class="section" id="rich">
+      <span class="sec-num">四</span>
+      <div class="sec-head"><h2>最初最终版</h2><span class="sec-sub">保留的完整场景最终版</span></div>
+      <span class="sec-count">02 个版本</span>
+    </div>
+    <article class="row cat-rich">
+      <a class="thumb" href="xishi-rich.html" aria-label="西施 × 茶茶 · 最初最终版"><img src="thumbs/11.jpg" alt="西施 × 茶茶 · 最初最终版" loading="lazy"><span class="num">11</span></a>
       <div class="info">
-        <div class="meta"><span class="tag gold">最初最终版</span><span class="file">xishi-rich.html</span></div>
+        <div class="meta"><span class="tag">最初最终版</span><span class="file">xishi-rich.html</span></div>
         <h2><a href="xishi-rich.html">西施 × 茶茶 · 最初最终版</a></h2>
         <p>完整场景：巨龙、大粉莲、蒸笼、纸船与元素挂饰（保留）</p>
-        <div class="links"><span class="urllabel">链接：</span><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/xishi-rich.html">https://sakurazzzzzz149.github.io/snowletter/xishi-rich.html</a><a class="btn" href="xishi-rich.html">打开页面 →</a></div>
+        <div class="linkbar">
+          <span class="lbl">链接</span>
+          <a class="url" href="https://sakurazzzzzz149.github.io/snowletter/xishi-rich.html" title="https://sakurazzzzzz149.github.io/snowletter/xishi-rich.html">https://sakurazzzzzz149.github.io/snowletter/xishi-rich.html</a>
+          <a class="btn" href="xishi-rich.html">打开页面 <span>→</span></a>
+        </div>
       </div>
     </article>
-    <article class="row">
-      <a class="thumb" href="machao-rich.html"><img src="thumbs/12.jpg" alt="马超 × 茶茶 · 最初最终版" loading="lazy"><span class="num">12</span></a>
+    <article class="row cat-rich">
+      <a class="thumb" href="machao-rich.html" aria-label="马超 × 茶茶 · 最初最终版"><img src="thumbs/12.jpg" alt="马超 × 茶茶 · 最初最终版" loading="lazy"><span class="num">12</span></a>
       <div class="info">
-        <div class="meta"><span class="tag gold">最初最终版</span><span class="file">machao-rich.html</span></div>
+        <div class="meta"><span class="tag">最初最终版</span><span class="file">machao-rich.html</span></div>
         <h2><a href="machao-rich.html">马超 × 茶茶 · 最初最终版</a></h2>
         <p>完整场景：皮肤特效挂饰、雪地法阵、流星闪电（保留）</p>
-        <div class="links"><span class="urllabel">链接：</span><a class="url" href="https://sakurazzzzzz149.github.io/snowletter/machao-rich.html">https://sakurazzzzzz149.github.io/snowletter/machao-rich.html</a><a class="btn" href="machao-rich.html">打开页面 →</a></div>
+        <div class="linkbar">
+          <span class="lbl">链接</span>
+          <a class="url" href="https://sakurazzzzzz149.github.io/snowletter/machao-rich.html" title="https://sakurazzzzzz149.github.io/snowletter/machao-rich.html">https://sakurazzzzzz149.github.io/snowletter/machao-rich.html</a>
+          <a class="btn" href="machao-rich.html">打开页面 <span>→</span></a>
+        </div>
       </div>
     </article>
-  </div>
 </main>
-<footer>MERRY CHRISTMAS · 2026</footer>
+<footer>✦ MERRY CHRISTMAS · <b>2026</b> ✦</footer>
 </body>
 </html>
